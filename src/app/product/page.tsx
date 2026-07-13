@@ -4,8 +4,22 @@ import { CategoryService } from "../services/CategoryService";
 import ProductCard from "./product-card/ProductCard";
 
 export default async function ProductList() {
-  var products = await ProductService.getProducts();
-  var newCategories = await CategoryService.getCategories();
+  let products = [];
+  let newCategories = [];
+
+  try {
+    products = await ProductService.getProducts();
+    console.log("Products loaded:", products.length);
+  } catch (error) {
+    console.log("PRODUCT ERROR:", error);
+  }
+
+  try {
+    newCategories = await CategoryService.getCategories();
+    console.log("Categories loaded:", newCategories);
+  } catch (error) {
+    console.log("CATEGORY ERROR:", error);
+  }
   return (
     <>
       <div className="container-fluid m-3">
