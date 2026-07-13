@@ -3,16 +3,33 @@ import { ServiceBase } from "./ServiceBase";
 export class ProductService extends ServiceBase {
   // To fetch all products
   static getProducts = async () => {
-    var productResponse = await fetch(this.getUrl("/products"));
+    const productResponse = await fetch(this.getUrl("/products"), {
+      method: "GET",
+      cache: "no-store", // CRITICAL for SSR on Vercel
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "Next.js Server", // VERY IMPORTANT
+      },
+    });
+
     if (!productResponse.ok) {
       throw new Error(`Products API error: ${productResponse.status}`);
     }
-    var products = await productResponse.json();
+
+    const products = await productResponse.json();
+
     return products;
   };
   // To fetch product details by id
   static getProductById = async (id: number) => {
-    var productResponse = await fetch(this.getUrl("/products/" + id));
+    var productResponse = await fetch(this.getUrl("/products/" + id), {
+      method: "GET",
+      cache: "no-store", // CRITICAL for SSR on Vercel
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "Next.js Server", // VERY IMPORTANT
+      },
+    });
     if (!productResponse.ok) {
       throw new Error(`Categories API error: ${productResponse.status}`);
     }
