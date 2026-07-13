@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useDispatch } from "react-redux";
 import { addToCart } from "../../cart/CartSlice";
-import Image from "next/image";
 
 export default function ProductCard(props: any) {
   var p = props.product;
@@ -25,13 +24,7 @@ export default function ProductCard(props: any) {
             Sponsored <i className="bi bi-info-circle"></i>
           </p>
           <Link href={"/product/" + p.id} className="text-decoration-none">
-            <Image
-              src={p.image}
-              width={200}
-              height={200}
-              className="card-img-top p-3"
-              alt={p.title}
-            />
+            <img src={p.image} className="card-img-top p-3" />
             <p className="p-text ps-3"> {p.title}</p>
           </Link>
           <div className="card-body">
