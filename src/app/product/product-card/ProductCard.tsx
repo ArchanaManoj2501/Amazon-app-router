@@ -24,7 +24,7 @@ export default function ProductCard(props: any) {
             Sponsored <i className="bi bi-info-circle"></i>
           </p>
           <Link href={"/product/" + p.id} className="text-decoration-none">
-            <img src={p.image} className="card-img-top p-3" />
+            <img src={p.images[0]} className="card-img-top p-3" />
             <p className="p-text ps-3"> {p.title}</p>
           </Link>
           <div className="card-body">
@@ -35,11 +35,11 @@ export default function ProductCard(props: any) {
             </span>
             <br />
             <span style={{ fontSize: "smaller" }}>
-              Count : {p.rating.count}
+              Count : {p.stock}
             </span>
             <br />
             <span style={{ fontSize: "smaller" }}>
-              Ratings : {p.rating.rate}
+              Ratings : {p.rating}
             </span>
             <br />
             <button className="btn btn-warning me-2" onClick={onClickAddToCart}>

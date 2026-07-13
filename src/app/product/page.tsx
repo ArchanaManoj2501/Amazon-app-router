@@ -11,17 +11,17 @@ export default async function ProductList() {
 
   try {
     products = await ProductService.getProducts();
-    console.log("Products loaded:", products.length);
+    console.log("Products loaded:", products);
   } catch (error) {
     console.log("PRODUCT ERROR:", error);
   }
 
-  try {
-    newCategories = await CategoryService.getCategories();
-    console.log("Categories loaded:", newCategories);
-  } catch (error) {
-    console.log("CATEGORY ERROR:", error);
-  }
+  // try {
+  //   newCategories = await CategoryService.getCategories();
+  //   console.log("Categories loaded:", newCategories);
+  // } catch (error) {
+  //   console.log("CATEGORY ERROR:", error);
+  // }
 
   return (
     <>
@@ -29,14 +29,14 @@ export default async function ProductList() {
         <div className="row">
           {/* LEFT SIDEBAR */}
           <div className="col-md-2 col-lg-2 pl-2">
-            <h6 className="fw-bold">Categories</h6>
-            {newCategories.map((category: string) => (
+            {/* <h6 className="fw-bold">Categories</h6> */}
+            {/* {newCategories.map((category: string) => (
               <div key={category} className="form-check">
                 <input className="form-check-input" type="checkbox" />
                 {category}
               </div>
-            ))}
-            <hr />
+            ))} */}
+            {/* <hr /> */}
             <h6 className="fw-bold">Popular Shopping Ideas</h6>
             <p className="mb-1">All Discounts</p>
             <p className="mb-1">Buy More, Save More</p>

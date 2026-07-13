@@ -16,9 +16,8 @@ export class ProductService extends ServiceBase {
       throw new Error(`Products API error: ${productResponse.status}`);
     }
 
-    const products = await productResponse.json();
-
-    return products;
+    const data = await productResponse.json();
+    return data.products;
   };
   // To fetch product details by id
   static getProductById = async (id: number) => {

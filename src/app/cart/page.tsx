@@ -1,16 +1,16 @@
 "use client";
 import { useDispatch, useSelector } from "react-redux";
 import {
- addToCart,
- clearCart,
- decrementQuantity,
- removeFromCart
+  addToCart,
+  clearCart,
+  decrementQuantity,
+  removeFromCart,
 } from "./CartSlice";
 import { useRouter } from "next/navigation";
 
 function Cart() {
   // Getting the cart data
-const cartItems = useSelector((state:any) => state.cart.cartItems);
+  const cartItems = useSelector((state: any) => state.cart.cartItems);
   const dispatch = useDispatch();
 
   const router = useRouter();
@@ -43,7 +43,7 @@ const cartItems = useSelector((state:any) => state.cart.cartItems);
           </div>
 
           {/* Listing Cart Items */}
-          {cartItems.map((item:any) => (
+          {cartItems.map((item: any) => (
             <div
               key={item.id}
               className="d-flex border rounded p-3 mb-3 shadow-sm align-items-center gap-4"
@@ -51,7 +51,7 @@ const cartItems = useSelector((state:any) => state.cart.cartItems);
               {/* Product Image */}
               <div style={{ width: "120px" }}>
                 <img
-                  src={item.image}
+                  src={item.images?.[0]}
                   alt={item.title}
                   style={{ width: "100%", objectFit: "contain" }}
                 />
