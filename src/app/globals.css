@@ -1,0 +1,39 @@
+.nav-hover {
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+.nav-hover:hover {
+  border: 1px solid white;
+  cursor: pointer;
+}
+.navbar-brand.active {
+  border-bottom: 3px solid #0d6efd;
+}
+
+li:hover {
+  background-color: lightgray;
+}
+.card img {
+  height: 180px;
+  object-fit: contain;
+}
+.p-text {
+  color: black;
+  text-decoration: none;
+}
+.p-text:hover {
+  color: rgb(182, 101, 4);
+}
+footer a {
+  text-decoration: none;
+}
+.back-to-top {
+  padding-left: 650px;
+}
+.back-to-top:hover {
+  font-weight: 300;
+}
+footer a:hover {
+  text-decoration: underline;
+}

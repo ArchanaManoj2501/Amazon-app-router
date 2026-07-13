@@ -1,0 +1,46 @@
+import React from "react";
+import { ProductService } from "../services/ProductService";
+import { CategoryService } from "../services/CategoryService";
+import ProductCard from "./product-card/ProductCard";
+
+export default async function ProductList() {
+  var products = await ProductService.getProducts();
+  var newCategories = await CategoryService.getCategories();
+  return (
+    <>
+      <div className="container-fluid m-3">
+        <div className="row">
+          {/* MAIN CONTENT : LEFT SIDEBAR */}
+          <div className="col-md-2 col-lg-2 pl-2">
+            <h6 className="fw-bold">Categories</h6>
+            {newCategories.map((category: any) => (
+              <div key={category} className="form-check">
+                <input className="form-check-input" type="checkbox" />{" "}
+                {category}
+              </div>
+            ))}
+            <hr />
+            <h6 className="fw-bold">Popular Shopping Ideas</h6>
+            <p className="mb-1">All Discounts</p>
+            <p className="mb-1">Buy More, Save More</p>
+            <p className="mb-1">Coupons</p>
+            <p className="mb-1">Today's Deals</p>
+            <hr />
+            <h6>Customer Review</h6>
+            ⭐⭐⭐⭐ & up <br />
+            ⭐⭐⭐ & up
+          </div>
+          {/* RIGHT CONTENT - PRODUCT LIST */}
+          <div className="col-md-10 col-lg-10">
+            <div className="row g-2 pt-2">
+              {/* PRODUCT CARD */}
+              {products.map((p: any) => {
+                return <ProductCard key={p.id} product={p} />;
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
